@@ -1,51 +1,31 @@
 # Auto Engager Tool
 
-A Python desktop prototype for exploring engagement workflows and authenticated account operations on X (formerly Twitter). The lightweight Tkinter interface connects to the TwitterAPI library.
+Python desktop workspace for reviewing post search results and preparing reply drafts. It defaults to a fictional offline demo; live search is read-only, with individual manual review rather than bulk automated account actions.
 
-## Features
-
-- Retrieve authenticated account information.
-- Search for posts by keyword.
-- Configure reply text for matching posts.
-- Includes reply, repost, like and follow-back operation handlers.
-- Access options through a desktop graphical interface.
-
-## Technology Stack
-
-| Technology | Role |
-| --- | --- |
-| Python | Application logic |
-| Tkinter | Desktop interface |
-| TwitterAPI | X API integration |
-
-## Getting Started
+## Run
 
 ```bash
-git clone https://github.com/MastiNai/Auto-Engager-Tool.git
-cd Auto-Engager-Tool
-python -m pip install TwitterAPI
-```
-
-Review the credential placeholders in `Xbot.py`. Only use authorized accounts and API access. Adapt the credential handling to environment variables or a local configuration before supplying secrets; never commit real API credentials.
-
-To launch the interface:
-
-```bash
+python -m pip install -r requirements.txt
 python Xbot.py
 ```
 
-## Project Structure
+Tkinter and a graphical desktop are needed for the GUI. For a headless preview and tests:
 
-```text
-Auto-Engager-Tool/
-├── Xbot.py       # GUI and API handlers
-└── README.md
+```bash
+python Xbot.py --demo --query Python --count 5
+python -m unittest -v test_xbot.py
 ```
 
-## Project Status
+For optional read-only X search, set the local environment variables `X_API_KEY`, `X_API_SECRET`, `X_ACCESS_TOKEN`, and `X_ACCESS_TOKEN_SECRET`. Do not commit real credentials. This uses an older Twitter search endpoint and requires compatible API access; live operation has not been verified.
 
-An experimental project for exploring GUI development and API integration. The current source uses legacy Twitter API endpoints; compatibility with current X API access has not been verified. Review operations before enabling writes; respect platform policies and limits and avoid unsolicited or repetitive engagement.
+## Features
+
+- Offline demo with searchable fictional posts.
+- Validated search query and result count.
+- Reply draft preview and copy.
+- Open one selected live post for manual review.
+- No automatic posts, likes, reposts or follows.
 
 ## Credits
 
-The initial Python source was written by Aditya Kumar Sah. This independent repository contains a reference copy with newly written documentation. No redistribution license is asserted.
+Original Python source by Aditya Kumar Sah; this independent project adapts it into a review workspace. No redistribution license is asserted.
