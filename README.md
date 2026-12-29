@@ -1,62 +1,51 @@
 # Auto Engager Tool
 
-A Python desktop application for exploring and managing engagement workflows on X (formerly Twitter) through its API. The project combines a simple graphical interface with API-based account operations and configurable search options.
+A Python desktop prototype for exploring engagement workflows and authenticated account operations on X (formerly Twitter). The lightweight Tkinter interface connects to the TwitterAPI library.
 
 ## Features
 
-- **Account overview:** Retrieve the authenticated account's name and username.
-- **Keyword search:** Search for posts related to a topic.
-- **Reply management:** Configure a response for matching posts.
-- **Engagement options:** Includes reply, repost, like and follow-back operations.
-- **Desktop interface:** Control the available operations through a lightweight Tkinter GUI.
+- Retrieve authenticated account information.
+- Search for posts by keyword.
+- Configure reply text for matching posts.
+- Includes reply, repost, like and follow-back operation handlers.
+- Access options through a desktop graphical interface.
 
-## Tech Stack
+## Technology Stack
 
-| Technology | Purpose |
+| Technology | Role |
 | --- | --- |
 | Python | Application logic |
-| Tkinter | Graphical user interface |
-| TwitterAPI | Communication with the X API |
+| Tkinter | Desktop interface |
+| TwitterAPI | X API integration |
 
 ## Getting Started
 
-1. Clone the repository:
+```bash
+git clone https://github.com/MastiNai/Auto-Engager-Tool.git
+cd Auto-Engager-Tool
+python -m pip install TwitterAPI
+```
 
-   ```bash
-   git clone https://github.com/MastiNai/Auto-Engager-Tool.git
-   cd Auto-Engager-Tool
-   ```
+Review the credential placeholders in `Xbot.py`. Only use authorized accounts and API access. Adapt the credential handling to environment variables or a local configuration before supplying secrets; never commit real API credentials.
 
-2. Install the Python dependency:
+To launch the interface:
 
-   ```bash
-   python -m pip install TwitterAPI
-   ```
-
-3. Review the API credential placeholders in `Xbot.py`. An authorized X developer account and appropriate API permissions are required for authenticated operations. Never commit real API credentials to GitHub; use a local configuration or environment variables when adapting the source.
-
-4. Launch the application:
-
-   ```bash
-   python Xbot.py
-   ```
+```bash
+python Xbot.py
+```
 
 ## Project Structure
 
 ```text
 Auto-Engager-Tool/
-├── Xbot.py       # Desktop GUI and API operation handlers
-└── README.md     # Project documentation
+├── Xbot.py       # GUI and API handlers
+└── README.md
 ```
 
 ## Project Status
 
-This is an experimental desktop application and a starting point for learning API integration and GUI development. The current implementation uses legacy Twitter API endpoints. Compatibility with current X API access has not been verified and may require updates.
-
-## Responsible Use
-
-Use the tool only with accounts you are authorized to manage, respect API limits and platform policies, and avoid unsolicited or repetitive engagement. Review the behavior before enabling write operations.
+An experimental project for exploring GUI development and API integration. The current source uses legacy Twitter API endpoints; compatibility with current X API access has not been verified. Review operations before enabling writes; respect platform policies and limits and avoid unsolicited or repetitive engagement.
 
 ## Credits
 
-The initial Python source was written by Aditya Kumar Sah. This independent private repository contains a reference copy with newly written documentation; no redistribution license is asserted.
+The initial Python source was written by Aditya Kumar Sah. This independent private repository contains a reference copy with newly written documentation. No redistribution license is asserted.
