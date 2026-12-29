@@ -48,4 +48,4 @@ An experimental project for exploring GUI development and API integration. The c
 
 ## Credits
 
-The initial Python source was written by Aditya Kumar Sah. This independent private repository contains a reference copy with newly written documentation. No redistribution license is asserted.
+The initial Python source was written by Aditya Kumar Sah. This independent repository contains a reference copy with newly written documentation. No redistribution license is asserted.
